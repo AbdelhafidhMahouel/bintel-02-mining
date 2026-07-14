@@ -706,3 +706,181 @@ max          2400.00     1199.00    2099.00   404.00        3.00
 2026-07-11 06:10:08 | INFO | BI | ========================
 2026-07-11 06:10:08 | INFO | BI | Executed successfully!
 2026-07-11 06:10:08 | INFO | BI | ========================
+2026-07-14 07:04:05 | INFO | BI | === RUN START ===
+2026-07-14 07:04:05 | INFO | BI | project=BI
+2026-07-14 07:04:05 | INFO | BI | repo_dir=bintel-02-mining
+2026-07-14 07:04:05 | INFO | BI | python=3.14.2
+2026-07-14 07:04:05 | INFO | BI | os=Windows 11
+2026-07-14 07:04:05 | INFO | BI | shell=powershell
+2026-07-14 07:04:05 | INFO | BI | cwd=.
+2026-07-14 07:04:05 | INFO | BI | github_actions=False
+2026-07-14 07:04:05 | INFO | BI | ========================
+2026-07-14 07:04:05 | INFO | BI | START CUSTOM ABDEL BI ANALYSIS
+2026-07-14 07:04:05 | INFO | BI | ========================
+2026-07-14 07:04:05 | INFO | BI | Raw data:  = data\raw
+2026-07-14 07:04:05 | INFO | BI | Customers: = data\raw\customers_data.csv
+2026-07-14 07:04:05 | INFO | BI | Products:  = data\raw\products_data.csv
+2026-07-14 07:04:05 | INFO | BI | Sales:     = data\raw\sales_data.csv
+2026-07-14 07:04:05 | INFO | BI | Loading the three smart sales datasets
+2026-07-14 07:04:05 | INFO | BI | Loading customers from data\raw\customers_data.csv
+2026-07-14 07:04:05 | INFO | BI | Loaded: 201 rows, 4 columns
+2026-07-14 07:04:05 | INFO | BI | Loading products from data\raw\products_data.csv
+2026-07-14 07:04:05 | INFO | BI | Loaded: 100 rows, 4 columns
+2026-07-14 07:04:05 | INFO | BI | Loading sales from data\raw\sales_data.csv
+2026-07-14 07:04:05 | INFO | BI | Loaded: 2400 rows, 7 columns
+2026-07-14 07:04:05 | INFO | BI | Inspecting the structure of each dataset
+2026-07-14 07:04:05 | INFO | BI | Inspecting customers
+2026-07-14 07:04:05 | INFO | BI |   Columns: ['CustomerID', 'Name', 'Region', 'JoinDate']
+2026-07-14 07:04:05 | INFO | BI |   Shape:   201 rows x 4 columns
+2026-07-14 07:04:05 | DEBUG | BI | 
+   CustomerID           Name   Region    JoinDate
+0        1000   Robert Gomez     West  2024-02-25
+1        1001     John Silva     East  2020-12-01
+2        1002  Mark Marshall  Central  2020-08-08
+3        1003  David Brennan    North  2020-05-21
+4        1004  Kerry Collins    North  2023-09-12
+
+2026-07-14 07:04:05 | INFO | BI | Inspecting products
+2026-07-14 07:04:05 | INFO | BI |   Columns: ['ProductID', 'ProductName', 'Category', 'UnitPrice']
+2026-07-14 07:04:05 | INFO | BI |   Shape:   100 rows x 4 columns
+2026-07-14 07:04:05 | DEBUG | BI | 
+   ProductID           ProductName     Category  UnitPrice
+0       2000    Electronics-Signal  Electronics     969.31
+1       2001     Electronics-Boost  Electronics     412.35
+2       2002         Office-Family       Office     866.00
+3       2003  Electronics-Training  Electronics     385.18
+4       2004          Office-Where       Office     927.25
+
+2026-07-14 07:04:05 | INFO | BI | Inspecting sales
+2026-07-14 07:04:05 | INFO | BI |   Columns: ['TransactionID', 'SaleDate', 'CustomerID', 'ProductID', 'StoreID', 'CampaignID', 'SaleAmount']
+2026-07-14 07:04:05 | INFO | BI |   Shape:   2400 rows x 7 columns
+2026-07-14 07:04:05 | DEBUG | BI | 
+   TransactionID    SaleDate  CustomerID  ProductID  StoreID  CampaignID SaleAmount
+0              1  2025-01-09        1020       2023      401         0.0     643.02
+1              2  2024-07-10        1034       2091      404         2.0     529.24
+2              3  2025-03-22        1087       2035      403         3.0    4313.72
+3              4  2024-12-27        1186       2015      404         NaN    1275.85
+4              5  2025-04-21        1049       2005      402         0.0    1739.64
+
+2026-07-14 07:04:05 | INFO | BI | Checking data quality
+2026-07-14 07:04:05 | INFO | BI | Quality check: customers
+2026-07-14 07:04:05 | INFO | BI |   Total missing values: 0
+2026-07-14 07:04:05 | INFO | BI |   Duplicate rows: 1
+2026-07-14 07:04:05 | WARNING | BI |   1 duplicate row(s) found - review before loading to warehouse
+2026-07-14 07:04:05 | INFO | BI | Quality check: products
+2026-07-14 07:04:05 | INFO | BI |   Total missing values: 0
+2026-07-14 07:04:05 | INFO | BI |   Duplicate rows: 0
+2026-07-14 07:04:05 | INFO | BI | Quality check: sales
+2026-07-14 07:04:05 | INFO | BI |   Total missing values: 193
+2026-07-14 07:04:05 | WARNING | BI |   Missing by column:
+CampaignID    193
+dtype: int64
+2026-07-14 07:04:05 | INFO | BI |   Duplicate rows: 0
+2026-07-14 07:04:05 | INFO | BI | Summarizing numeric columns
+2026-07-14 07:04:05 | INFO | BI | Numeric summary: customers
+2026-07-14 07:04:05 | INFO | BI | 
+       CustomerID
+count      201.00
+mean      1099.03
+std         58.12
+min       1000.00
+25%       1049.00
+50%       1099.00
+75%       1149.00
+max       1199.00
+2026-07-14 07:04:05 | INFO | BI | Numeric summary: products
+2026-07-14 07:04:05 | INFO | BI | 
+       ProductID  UnitPrice
+count     100.00     100.00
+mean     2049.50     507.77
+std        29.01     290.80
+min      2000.00      13.51
+25%      2024.75     255.53
+50%      2049.50     496.39
+75%      2074.25     771.28
+max      2099.00     976.44
+2026-07-14 07:04:05 | INFO | BI | Numeric summary: sales
+2026-07-14 07:04:05 | INFO | BI | 
+       TransactionID  CustomerID  ProductID  StoreID  CampaignID
+count        2400.00     2400.00    2400.00  2400.00     2207.00
+mean         1200.50     1086.75    2049.07   402.53        1.46
+std           692.96       57.32      28.67     1.13        1.12
+min             1.00     1000.00    2000.00   401.00        0.00
+25%           600.75     1034.00    2023.00   402.00        0.00
+50%          1200.50     1079.00    2046.00   403.00        1.00
+75%          1800.25     1132.00    2074.00   404.00        2.00
+max          2400.00     1199.00    2099.00   404.00        3.00
+2026-07-14 07:04:05 | INFO | BI | Preparing sales data for analysis
+2026-07-14 07:04:05 | INFO | BI |   Invalid or missing sale dates: 0
+2026-07-14 07:04:05 | INFO | BI |   Invalid or missing sale amounts: 8
+2026-07-14 07:04:05 | INFO | BI |   Valid sales records available: 2392
+2026-07-14 07:04:05 | INFO | BI | ========================
+2026-07-14 07:04:05 | INFO | BI | EXECUTIVE KPI SUMMARY
+2026-07-14 07:04:05 | INFO | BI | ========================
+2026-07-14 07:04:05 | INFO | BI | Total revenue:          $3,673,389.85
+2026-07-14 07:04:05 | INFO | BI | Average transaction:    $1,535.70
+2026-07-14 07:04:05 | INFO | BI | Median transaction:     $1,240.37
+2026-07-14 07:04:05 | INFO | BI | Highest transaction:    $4,993.88
+2026-07-14 07:04:05 | INFO | BI | Lowest transaction:     $0.00
+2026-07-14 07:04:05 | INFO | BI | Total transactions:     2,392
+2026-07-14 07:04:05 | INFO | BI | Active customers:       200
+2026-07-14 07:04:05 | INFO | BI | Products sold:          100
+2026-07-14 07:04:05 | INFO | BI | ========================
+2026-07-14 07:04:05 | INFO | BI | Calculating monthly sales totals
+2026-07-14 07:04:05 | INFO | BI |   Best-performing month: 2024-12 ($451,635.06)
+2026-07-14 07:04:05 | INFO | BI |   Lowest-performing month: 2025-02 ($205,156.84)
+2026-07-14 07:04:05 | INFO | BI | Calculating sales by region
+2026-07-14 07:04:05 | INFO | BI |   Top region: East ($1,234,686.51, 32.46% of revenue)
+2026-07-14 07:04:05 | INFO | BI |   Lowest region: South-West ($310,011.59, 8.15% of revenue)
+2026-07-14 07:04:05 | INFO | BI | Calculating sales by product category
+2026-07-14 07:04:05 | INFO | BI |   Top category: Office ($1,420,376.39, 38.67% of revenue)
+2026-07-14 07:04:05 | INFO | BI | Calculating top 5 products by revenue
+2026-07-14 07:04:05 | INFO | BI | Top products by revenue:
+2026-07-14 07:04:05 | INFO | BI |   Office-Recent: $259,512.53 from 96 transactions
+2026-07-14 07:04:05 | INFO | BI |   Electronics-Above: $253,126.96 from 85 transactions
+2026-07-14 07:04:05 | INFO | BI |   Office-Cultural: $244,339.62 from 98 transactions
+2026-07-14 07:04:05 | INFO | BI |   Home-Yeah: $243,310.09 from 93 transactions
+2026-07-14 07:04:05 | INFO | BI |   Home-History: $239,165.48 from 92 transactions
+2026-07-14 07:04:05 | INFO | BI | Calculating top 5 customers by revenue
+2026-07-14 07:04:05 | INFO | BI | Top customers by revenue:
+2026-07-14 07:04:05 | INFO | BI |   Jessica Mora (South): $260,450.52 from 198 transactions
+2026-07-14 07:04:05 | INFO | BI |   Terri Long (east): $147,510.07 from 89 transactions
+2026-07-14 07:04:05 | INFO | BI |   Heather Smith (Central): $137,477.10 from 83 transactions
+2026-07-14 07:04:05 | INFO | BI |   Derrick Myers (North): $129,822.42 from 84 transactions
+2026-07-14 07:04:05 | INFO | BI |   Michelle Brewer (East): $127,462.67 from 88 transactions
+2026-07-14 07:04:05 | INFO | BI | Plotting product price distribution
+2026-07-14 07:04:07 | INFO | BI |   Average product price: $507.77
+2026-07-14 07:04:07 | INFO | BI | Product price distribution chart created
+2026-07-14 07:04:07 | INFO | BI | Plotting monthly sales trend
+2026-07-14 07:04:07 | INFO | BI | Creating chart: Monthly Sales Performance
+2026-07-14 07:04:08 | INFO | BI | Monthly sales trend chart created
+2026-07-14 07:04:08 | INFO | BI | Plotting sales by region
+2026-07-14 07:04:08 | INFO | BI | Creating chart: Total Revenue by Customer Region
+2026-07-14 07:04:08 | INFO | BI | Regional sales chart created
+2026-07-14 07:04:08 | INFO | BI | Plotting sales by product category
+2026-07-14 07:04:08 | INFO | BI | Creating chart: Total Revenue by Product Category
+2026-07-14 07:04:08 | INFO | BI | Product-category sales chart created
+2026-07-14 07:04:08 | INFO | BI | Plotting top products by revenue
+2026-07-14 07:04:08 | INFO | BI | Creating chart: Top 5 Products by Revenue
+2026-07-14 07:04:09 | INFO | BI | Top-products chart created
+2026-07-14 07:04:09 | INFO | BI | Plotting top customers by revenue
+2026-07-14 07:04:09 | INFO | BI | Creating chart: Top 5 Customers by Revenue
+2026-07-14 07:04:09 | INFO | BI | Top-customers chart created
+2026-07-14 07:04:09 | INFO | BI | ========================
+2026-07-14 07:04:09 | INFO | BI | DATASET SUMMARY
+2026-07-14 07:04:09 | INFO | BI | ========================
+2026-07-14 07:04:09 | INFO | BI | Customers: 201 rows, 4 columns
+2026-07-14 07:04:09 | INFO | BI | Products: 100 rows, 4 columns
+2026-07-14 07:04:09 | INFO | BI | Sales: 2392 rows, 7 columns
+2026-07-14 07:04:09 | INFO | BI | ========================
+2026-07-14 07:04:09 | INFO | BI | BUSINESS INTERPRETATION
+2026-07-14 07:04:09 | INFO | BI | ========================
+2026-07-14 07:04:09 | INFO | BI | This analysis identifies revenue trends, leading regions, high-performing product categories, top products, and high-value customers.
+2026-07-14 07:04:09 | INFO | BI | These insights can support decisions related to inventory, marketing, customer retention, and regional planning.
+2026-07-14 07:04:09 | INFO | BI | ========================
+2026-07-14 07:04:09 | INFO | BI | Displaying six Business Intelligence charts
+2026-07-14 07:04:09 | INFO | BI | Close all chart windows to finish the workflow
+2026-07-14 07:07:31 | INFO | BI | ========================
+2026-07-14 07:07:31 | INFO | BI | CUSTOM BI WORKFLOW COMPLETE
+2026-07-14 07:07:31 | INFO | BI | Executed successfully!
+2026-07-14 07:07:31 | INFO | BI | ========================

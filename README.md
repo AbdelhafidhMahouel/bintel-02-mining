@@ -121,6 +121,42 @@ git push -u origin main
 
 </details>
 
+
+## Technical Modification
+
+For this project, I created a custom Business Intelligence workflow by developing a new Python module named `mining_abdel.py` while keeping the original `mining_case.py` unchanged.
+
+### Custom Enhancements
+
+The following professional modifications were added:
+
+- Calculated executive business KPIs including total revenue, average transaction, median transaction, highest and lowest transaction values, active customers, and products sold.
+- Identified the best-performing and lowest-performing sales months.
+- Calculated total revenue by customer region.
+- Calculated total revenue by product category.
+- Identified the top five products based on total revenue.
+- Identified the top five customers based on total revenue.
+- Enhanced the product price histogram by displaying the average product price with a reference line.
+- Added four new business intelligence charts for executive reporting.
+- Expanded the terminal output with detailed business insights and executive summaries.
+- Improved logging to provide more meaningful information about the analysis results.
+
+### Business Value
+
+These modifications transform the original exploratory project into a more complete Business Intelligence reporting tool. Instead of only inspecting the datasets, the project now provides management-style analytics that help identify high-performing regions, product categories, products, customers, and monthly sales trends. These insights could support inventory planning, marketing strategies, customer relationship management, and executive decision-making.
+
+### Custom Visualizations
+
+The custom project generates six visualizations:
+
+- Product Price Distribution with Average Price
+- Monthly Sales Performance
+- Total Revenue by Customer Region
+- Total Revenue by Product Category
+- Top 5 Products by Revenue
+- Top 5 Customers by Revenue
+
+
 ## Notes
 
 - Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.

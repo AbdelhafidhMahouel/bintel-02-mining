@@ -21,64 +21,107 @@ to get the example projects running on your machine.
 
 ## Phase 4. Technical Modification
 
-Describe your small technical modification to the example project.
+For my technical modification, I created a new Python module named **mining_abdel.py** while keeping the original **mining_case.py** unchanged. This allowed me to preserve the instructor's working example while developing my own Business Intelligence analysis.
 
-Include:
+### What I Changed
 
-- What you changed
-- Why you chose that change
-- How you verified that it worked
-- What result, output, chart, metric, or behavior confirmed the change
+I expanded the original project by adding several new analytical features, including:
 
-Compared with the example project,
-explain what is different and why the change matters.
+- Executive KPI calculations such as total revenue, average transaction value, median transaction value, highest and lowest transaction values, active customers, and products sold.
+- Revenue analysis by customer region.
+- Revenue analysis by product category.
+- Top five products ranked by total revenue.
+- Top five customers ranked by total revenue.
+- An improved product price distribution chart that displays the average product price.
+- Four additional business intelligence charts.
+- More detailed logging and executive summaries in the terminal and project log.
 
-Was it easy, or surprisingly challenging and why do you think so?
+### Why I Chose These Changes
+
+I wanted to extend the original project beyond basic data exploration and create a more realistic Business Intelligence reporting application. Organizations typically need dashboards that summarize business performance and identify trends rather than simply displaying raw data. These additions provide more meaningful insights that could support management decisions.
+
+### Verification
+
+After implementing the modifications, I ran my custom module using:
+
+`uv run python -m bizintel.mining_abdel`
+
+The project successfully:
+
+- Loaded all three datasets.
+- Inspected the structure of each dataset.
+- Performed data quality checks.
+- Calculated executive KPIs.
+- Analyzed revenue by region and product category.
+- Identified the top five products and top five customers.
+- Generated six visualizations.
+- Completed successfully with the **Executed successfully!** message.
+
+The successful execution, generated charts, and project log confirmed that the modifications worked correctly.
+
+### Result
+
+Compared to the original example, my custom project provides a much more complete Business Intelligence analysis. Instead of only displaying a histogram and a monthly sales trend, it now generates executive KPIs, regional and category revenue summaries, customer and product rankings, and additional visualizations that provide deeper business insights.
+
+---
 
 ## Phase 5. Custom Project
 
-Describe your custom data mining and exploration work.
-
 ### Basis and Data
 
-Describe the raw data you worked with.
+This project uses three smart sales datasets located in the **data/raw** folder.
 
-Include:
+The datasets include:
 
-- The three smart sales data files and what each contains
-- Any data quality issues you observed during loading
-- Any important limitations or assumptions about the raw data
+- **customers_data.csv**, which contains customer information such as customer IDs, names, regions, and join dates.
+- **products_data.csv**, which contains product information including product IDs, product names, categories, and unit prices.
+- **sales_data.csv**, which contains sales transactions including transaction IDs, sale dates, customer IDs, product IDs, store IDs, campaign information, and sale amounts.
+
+During the exploration process, I identified several data quality issues including missing values, duplicate records, invalid sale dates, and invalid sale amounts. The invalid records were excluded from the custom calculations so that the analysis would produce reliable results.
 
 ### Mining Approach
 
-Describe how you explored and visualized the data.
+The project begins by loading all three datasets into pandas DataFrames before performing exploratory data analysis.
 
-Include:
+The workflow includes:
 
-- Which DataFrames you loaded and inspected
-- What changes you made to make the example charts more effective
-- What distributions or trends you chose to visualize and why
-- What additional chart or analysis you added beyond the example
+- Inspecting dataset structure and column information.
+- Checking for missing values and duplicate records.
+- Summarizing numeric variables.
+- Calculating executive business KPIs.
+- Analyzing monthly sales performance.
+- Calculating revenue by customer region.
+- Calculating revenue by product category.
+- Identifying the highest revenue products.
+- Identifying the highest value customers.
+- Creating six professional visualizations that summarize the business performance.
+
+These analyses provide a comprehensive overview of sales performance while demonstrating how Business Intelligence techniques can transform raw operational data into meaningful insights.
 
 ### Findings
 
-Describe what you discovered about the smart sales data.
+The custom analysis produced several valuable business insights.
 
-Include:
+The East region generated the highest revenue among all regions, while the Office category produced the largest share of total sales. December 2024 was identified as the strongest sales month, whereas February 2025 produced the lowest revenue.
 
-- What the data reveals about customers, products, and sales
-- What data quality issues are present and how serious they are
-- What questions your exploration raised for later modules
+The project also identified the five highest revenue products and the five highest value customers, allowing management to better understand which products and customers contribute most to the company's revenue.
+
+The data quality checks detected missing values, duplicate records, and invalid transaction information. Although these issues were excluded from the calculations for this project, they should be addressed during future data cleaning activities.
 
 ### Summary
 
-Summarize your custom data mining work.
+This custom project extends the instructor's example into a more complete Business Intelligence reporting solution.
 
-Include:
+Beyond the original project, I implemented executive KPI reporting, regional revenue analysis, product category analysis, customer ranking, product ranking, enhanced logging, and additional visualizations.
 
-- What you implemented beyond the example
-- What results or insights you produced
-- What you learned
-- What kinds of real business problems this approach could help answer
+Working on this project strengthened my understanding of pandas, exploratory data analysis, reusable Python functions, data visualization, and Business Intelligence reporting. The same workflow could easily be adapted to manufacturing operations, inventory management, customer analytics, production monitoring, financial reporting, healthcare analytics, and many other real-world business applications.
 
-Display at least one chart or screenshot showing your work.
+### Custom Project Screenshots
+
+#### Executive Business Intelligence Dashboard
+
+![Custom Business Intelligence Charts](./images/Figure_3.png)
+
+#### Top Products and Top Customers Analysis
+
+![Top Products and Customers](./images/Figure_4.png)
